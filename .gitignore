@@ -1,0 +1,16 @@
+# Database locali
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Credenziali e configurazioni private
+.env
+
+# File temporanei
+.DS_Store

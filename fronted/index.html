@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Questa riga assicura che il sito si veda bene anche sui cellulari (Design Responsivo) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeCare Diagnostic - Digital Hospital Platform</title>
+
+    <!-- Importiamo Tailwind CSS per lo stile grafico -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Importiamo FontAwesome per le icone mediche -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts: Inter per una tipografia moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<!-- Il tag <body> è la tela su cui disegniamo l'interfaccia -->
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- 1. HEADER PERSONALIZZATO -->
+    <header class="bg-teal-600 text-white shadow-lg p-3 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+
+            <!-- Logo con Stile LifeCare Diagnostic -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-teal-400 text-slate-1000 p-2 rounded-xl font-bold">
+                    <i class="fa-solid fa-heart-pulse text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-wide text-white">LifeCare Diagnostic</h1>
+                    <p class="text-[10px] text-teal-100 uppercase tracking-widest">Digital Hospital Platform</p>
+                </div>
+            </div>
+
+            <!-- Barra di Ricerca Veloce Paziente (Personalizzata md:w-[42%]) -->
+            <div class="relative w-full md:w-[42%]">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                </span>
+                <input type="text" placeholder="Cerca Paziente o Codice Fiscale..."
+                    class="w-full pl-9 pr-3 py-1.5 bg-slate-100 text-xs radius-lg border border-slate-300 text-black placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-300">
+            </div>
+
+            <!-- Stato Database e Profilo Medico -->
+            <div class="flex items-center space-x-4 text-xs">
+                <div class="flex items-center space-x-2 text-emerald-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Database Online</span>
+                </div>
+                <div class="border-l border-teal-500 pl-4 flex items-center space-x-2">
+                    <div class="w-7 h-7 rounded-full bg-teal-800 flex items-center justify-center font-bold text-white">
+                        <i class="fa-solid fa-user" style="color: rgb(255, 255, 255);"></i>
+                    </div>
+                    <span class="font-medium text-teal-50">Dott. Rossi Mario</span>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 2. CONTENITORE PRINCIPALE (Griglia a 2 Colonne) -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Titolo della sezione principale -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-slate-900">Pannello di Controllo Sanitario</h2>
+            <p class="text-xs text-slate-500 mt-1">Gestione delle schede cliniche e refertazione digitale in tempo
+                reale.</p>
+        </div>
+
+        <!-- Griglia Responsiva: 12 colonne totali -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- COLONNA DI SINISTRA (4/12 colonne): Moduli di Inserimento -->
+            <div id="colonna-sinistra" class="lg:col-span-4 space-y-6">
+                <!-- Card: Registrazione Nuovo Paziente -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+
+                    <!-- Intestazione della Card -->
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-blue-50 text-blue-600 p-2 rounded-lg">
+                            <i class="fa-solid fa-user-plus text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Nuovo Paziente</h3>
+                    </div>
+
+                    <!-- Inizio del Form vero e proprio -->
+                    <form id="form-paziente" class="space-y-4">
+
+                        <!-- Campo: Codice Fiscale -->
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Codice
+                                Fiscale</label>
+                            <input type="text" id="p_cf" required placeholder="Es. RSSMRA80A01H501U"
+                                class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm">
+                        </div>
+
+                        <!-- Campi: Nome e Cognome (Affiancati usando una griglia interna) -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Nome</label>
+                                <input type="text" id="p_nome" required placeholder="Nome"
+                                    class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Cognome</label>
+                                <input type="text" id="p_cognome" required placeholder="Cognome"
+                                    class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Campo: Email -->
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Email
+                                di Contatto</label>
+                            <input type="email" id="p_email" required placeholder="paziente@email.it"
+                                class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm">
+                        </div>
+
+                        <!-- Bottone di Salvataggio -->
+                        <button type="submit"
+                            class="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-2.5 rounded-lg text-sm transition-colors flex items-center justify-center space-x-2">
+
+                            <i class="fa-solid fa-save"></i>
+                            <span>Registra Paziente</span>
+                        </button>
+                    </form>
+                </div>
+
+
+                <!-- Card: Caricamento Nuovo Referto (Area Medico) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+
+                    <!-- Intestazione Card -->
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-teal-50 text-teal-600 p-2 rounded-lg">
+                            <i class="fa-solid fa-file-medical text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Area Refertazione</h3>
+                    </div>
+
+                    <!-- Form Referto -->
+                    <form id="form-referto" class="space-y-4">
+
+                        <!-- Seleziona Paziente (Menu a tendina relazionale) -->
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Seleziona
+                                Paziente</label>
+                            <select id="ref_paziente_id" required
+                                class="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm">
+                                <option value="">-- Scegli un paziente --</option>
+                            </select>
+                        </div>
+
+                        <!-- Data e Tipologia Esame (Affiancati su due colonne) -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Data
+                                    Esame</label>
+                                <input type="date" id="ref_data" required
+                                    class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Tipologia</label>
+                                <input type="text" id="ref_tipo" required placeholder="Es. Emocromo, ECG"
+                                    class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Medico Refertante -->
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Medico
+                                Refertante</label>
+                            <input type="text" id="ref_medico" required placeholder="Es. Dott.ssa Elena Bianchi"
+                                class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm">
+                        </div>
+
+                        <!-- Esito Clinico (Campo di testo lungo) -->
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Esito
+                                Clinico / Note</label>
+                            <textarea id="ref_esito" required rows="3"
+                                placeholder="Inserisci la valutazione clinica dell'esame..."
+                                class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- Pulsante Invio -->
+                        <button type="submit"
+                            class="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-2.5 rounded-lg text-sm transition-colors flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Pubblica Referto</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- COLONNA DI DESTRA (8/12 colonne): Il Cassetto Digitale -->
+            <div id="colonna-destra" class="lg:col-span-8 space-y-6">
+                <!-- Card Principale: Cassetto Digitale -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+
+                    <!-- Intestazione della Card e Filtro Paziente -->
+                    <div
+                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-slate-100">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-purple-50 text-purple-600 p-2 rounded-lg">
+                                <i class="fa-solid fa-folder-open text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Cassetto Digitale</h3>
+                                <p class="text-xs text-slate-400">Storico clinico e consultazione referti</p>
+                            </div>
+                        </div>
+
+                        <!-- MENU PAZIENTE E ICONA DI MODIFICA -->
+
+                        <div class="w-full sm:w-72">
+
+                            <label class="block text-[10px] font-semibold text-slate-400 uppercase mb-1">
+                                Filtra per Paziente
+                            </label>
+
+                            <div class="flex items-center gap-2">
+
+                                <!-- Menu per selezionare il paziente -->
+                                <select id="filtro_paziente_id"
+                                    class="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg bg-slate-50 text-sm font-medium text-slate-700">
+
+                                    <option value="">-- Seleziona un paziente --</option>
+
+                                </select>
+
+                                <!-- Icona per aprire la modifica dei dati anagrafici -->
+                                <!-- L'icona sarà inizialmente nascosta -->
+
+                                <button type="button" id="btn-modifica-paziente" title="Modifica dati paziente"
+                                    aria-label="Modifica dati paziente"
+                                    class="hidden w-9 h-9 shrink-0 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100">
+
+                                    <i class="fa-solid fa-pen-to-square"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Tabella dei Referti -->
+                    <div class="overflow-x-auto mt-6">
+                        <table class="w-full text-left border-collapse text-sm text-slate-600">
+                            <thead>
+                                <tr
+                                    class="bg-slate-50 text-slate-400 text-xs uppercase tracking-wider font-semibold border-b border-slate-100">
+                                    <th class="px-4 py-3">Data</th>
+                                    <th class="px-4 py-3">Tipologia</th>
+                                    <th class="px-4 py-3">Medico</th>
+                                    <th class="px-4 py-3">Esito Clinico</th>
+                                    <th class="px-4 py-3 text-right">Stato</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabella-referti" class="divide-y divide-slate-100">
+                                <!-- Stato iniziale vuoto (Placeholder) -->
+                                <tr>
+                                    <td colspan="5" class="px-4 py-12 text-center text-slate-400">
+                                        <div class="flex flex-col items-center justify-center space-y-2">
+                                            <i class="fa-solid fa-file-medical text-4xl text-slate-200"></i>
+                                            <p class="text-sm font-medium text-slate-500">Nessun paziente selezionato
+                                            </p>
+                                            <p class="text-xs text-slate-400">Scegli un paziente dal menu in alto per
+                                                visualizzare la sua cartella clinica.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- =====================================================
+     FINESTRA MODALE: MODIFICA PAZIENTE
+
+     Questa finestra permette all'operatore di modificare
+     i dati anagrafici del paziente selezionato.
+===================================================== -->
+
+        <div id="modal-modifica-paziente"
+            class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/50 px-4 py-6">
+
+            <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+
+                <!-- Titolo della finestra -->
+                <div class="flex items-center justify-between mb-5">
+
+                    <h3 class="text-lg font-bold text-slate-900">
+                        Modifica paziente
+                    </h3>
+
+                    <!-- Pulsante per chiudere la finestra -->
+                    <button type="button" id="btn-chiudi-modifica-paziente">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+                <!-- Modulo contenente i dati anagrafici -->
+                <form id="form-modifica-paziente" class="space-y-4">
+
+                    <!-- Codice Fiscale -->
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">
+                            Codice Fiscale
+                        </label>
+
+                        <input type="text" id="mod_cf" required
+                            class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm">
+                    </div>
+
+                    <!-- Nome e Cognome -->
+                    <div class="grid grid-cols-2 gap-3">
+
+                        <input type="text" id="mod_nome" required placeholder="Nome"
+                            class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm">
+
+                        <input type="text" id="mod_cognome" required placeholder="Cognome"
+                            class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm">
+
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">
+                            Email
+                        </label>
+
+                        <input type="email" id="mod_email" required
+                            class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm">
+                    </div>
+
+                    <!-- Pulsanti di gestione del modulo -->
+                    <div class="flex justify-end gap-2 pt-3">
+
+                        <button type="button" id="btn-annulla-modifica-paziente"
+                            class="rounded-lg border border-slate-200 px-4 py-2 text-sm">
+
+                            Annulla
+
+                        </button>
+
+                        <button type="submit" class="rounded-lg bg-teal-600 px-4 py-2 text-sm text-white">
+
+                            <i class="fa-solid fa-save mr-2"></i>
+                            Salva modifiche
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </main>
+    <!-- 3. JAVASCRIPT (Logica dell'applicazione) -->
+    <script>
+        // Definiamo l'indirizzo del nostro server Python (FastAPI)
+        const API_BASE_URL = "http://localhost:8000";
+        // ARRAY DEI PAZIENTI
+        // Memorizza i dati ricevuti dal backend tramite GET.
+        // Viene utilizzato per recuperare le informazioni del paziente
+        // selezionato quando l'utente apre la finestra di modifica.
+
+        let elencoPazienti = [];
+        // FUNZIONE 1: Caricare la lista dei pazienti nei menu a tendina
+        async function caricaPazienti() {
+            try {
+                // 1. Facciamo una chiamata (fetch) al server per chiedere i pazienti
+                const response = await fetch(`${API_BASE_URL}/pazienti/`);
+                const pazienti = await response.json();
+                // Salviamo i pazienti ricevuti dal database nell'array globale.
+                // In questo modo possiamo recuperare i dati senza una nuova richiesta GET.
+
+                elencoPazienti = pazienti;
+                console.log("Dati ricevuti dal server:", pazienti);
+
+
+
+                // 2. Troviamo i due menu a tendina nell'HTML tramite il loro ID
+                const selectReferto = document.getElementById("ref_paziente_id");
+                const selectFiltro = document.getElementById("filtro_paziente_id");
+                // Memorizziamo il paziente selezionato prima di aggiornare il menu.
+                // Questo permette di mantenere la selezione dopo una modifica.
+
+                const pazienteSelezionato = selectFiltro.value;
+
+                // 3. Resettiamo i menu lasciando solo la scritta iniziale
+                selectReferto.innerHTML = '<option value="">-- Scegli un paziente --</option>';
+                selectFiltro.innerHTML = '<option value="">-- Seleziona un paziente --</option>';
+
+                // 4. Per ogni paziente trovato nel database, creiamo una voce nel menu
+                pazienti.forEach(paziente => {
+                    const testoOpzione = `${paziente.nome} ${paziente.cognome} (${paziente.codice_fiscale})`;
+
+                    // Aggiungiamo l'opzione in entrambi i menu
+                    selectReferto.innerHTML += `<option value="${paziente.id}">${testoOpzione}</option>`;
+                    selectFiltro.innerHTML += `<option value="${paziente.id}">${testoOpzione}</option>`;
+                });
+                // Ripristiniamo la selezione precedente, se il paziente
+                // è ancora presente nell'elenco restituito dal database.
+
+                if (pazienteSelezionato &&
+                    pazienti.some(p => String(p.id) === String(pazienteSelezionato))) {
+
+                    selectFiltro.value = pazienteSelezionato;
+
+                    // Attiviamo nuovamente l'evento change per aggiornare
+                    // lo storico clinico del paziente selezionato.
+
+                    selectFiltro.dispatchEvent(new Event("change"));
+                }
+
+                console.log("Pazienti sincronizzati con il database!");
+
+            } catch (error) {
+                console.error("Errore di connessione al server:", error);
+                // Non mettiamo alert fastidiosi, ma scriviamo l'errore nella console per il programmatore
+            }
+        }
+
+        // Diciamo al browser: "Appena hai finito di disegnare la pagina, carica i pazienti!"
+        window.onload = caricaPazienti;
+        // =====================================================
+        // FUNZIONE 5: VISUALIZZAZIONE ICONA MODIFICA
+        //
+        // L'icona della matita viene mostrata solamente quando
+        // l'utente seleziona un paziente dal Cassetto Digitale.
+        // =====================================================
+
+        document.getElementById("filtro_paziente_id")
+            .addEventListener("change", function () {
+
+                // Recuperiamo l'identificativo del paziente selezionato.
+                const pazienteId = this.value;
+
+                // Recuperiamo il pulsante di modifica.
+                const pulsanteModifica =
+                    document.getElementById("btn-modifica-paziente");
+
+                // Se è stato selezionato un paziente mostriamo la matita.
+                // In caso contrario nascondiamo il pulsante.
+
+                pulsanteModifica.classList.toggle("hidden", !pazienteId);
+
+            });
+        // =====================================================
+        // FUNZIONE 6: APERTURA MODIFICA PAZIENTE
+        //
+        // Quando l'utente clicca sull'icona della matita,
+        // recuperiamo i dati del paziente selezionato
+        // e li inseriamo automaticamente nel modulo.
+        // =====================================================
+
+        document.getElementById("btn-modifica-paziente")
+            .addEventListener("click", function () {
+
+                // Recuperiamo l'ID del paziente selezionato nel menu.
+                const pazienteId =
+                    document.getElementById("filtro_paziente_id").value;
+
+                // Cerchiamo il paziente all'interno dell'array globale.
+                const paziente = elencoPazienti.find(
+                    p => String(p.id) === String(pazienteId)
+                );
+
+                // Se il paziente non viene trovato interrompiamo l'operazione.
+                if (!paziente) {
+                    alert("Paziente non trovato.");
+                    return;
+                }
+
+                // Inseriamo i dati anagrafici nei rispettivi campi.
+                // I valori vengono recuperati direttamente dal database tramite GET.
+
+                document.getElementById("mod_cf").value = paziente.codice_fiscale;
+                document.getElementById("mod_nome").value = paziente.nome;
+                document.getElementById("mod_cognome").value = paziente.cognome;
+                document.getElementById("mod_email").value = paziente.email;
+
+                // Rendiamo visibile la finestra modale.
+                const modal = document.getElementById("modal-modifica-paziente");
+
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+
+            });
+        // =====================================================
+        // FUNZIONE 7: MODIFICA DATI PAZIENTE - METODO PUT
+        //
+        // Raccogliamo i nuovi dati inseriti nel modulo e li
+        // inviamo al backend tramite una richiesta HTTP PUT.
+        //
+        // Il backend aggiorna il record corrispondente
+        // nel database SQLite.
+        // =====================================================
+
+        document.getElementById("form-modifica-paziente")
+            .addEventListener("submit", async function (event) {
+
+                // Impediamo il comportamento predefinito del form,
+                // che provocherebbe il ricaricamento della pagina.
+
+                event.preventDefault();
+
+                // Recuperiamo l'ID del paziente da modificare.
+                const pazienteId =
+                    document.getElementById("filtro_paziente_id").value;
+
+                if (!pazienteId) {
+                    alert("Seleziona un paziente.");
+                    return;
+                }
+
+                // Raccogliamo i nuovi valori inseriti dall'utente.
+                // Le proprietà devono corrispondere allo schema Pydantic.
+
+                const datiAggiornati = {
+
+                    codice_fiscale:
+                        document.getElementById("mod_cf").value.trim(),
+
+                    nome:
+                        document.getElementById("mod_nome").value.trim(),
+
+                    cognome:
+                        document.getElementById("mod_cognome").value.trim(),
+
+                    email:
+                        document.getElementById("mod_email").value.trim()
+
+                };
+
+                try {
+
+                    // Invio della richiesta PUT all'endpoint del backend.
+                    const response = await fetch(
+                        `${API_BASE_URL}/pazienti/${pazienteId}`,
+                        {
+
+                            method: "PUT",
+
+                            // Indichiamo che il contenuto viene trasmesso in JSON.
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            // Convertiamo i dati JavaScript in formato JSON.
+                            body: JSON.stringify(datiAggiornati)
+
+                        }
+                    );
+
+                    // Controlliamo se il backend ha completato correttamente
+                    // l'operazione di aggiornamento.
+
+                    if (!response.ok) {
+
+                        const errore = await response.json().catch(() => ({}));
+
+                        alert(
+                            errore.detail ||
+                            errore.errore ||
+                            "Errore durante la modifica del paziente."
+                        );
+
+                        return;
+                    }
+
+                    // Mostriamo la conferma all'utente.
+                    alert("Paziente aggiornato correttamente!");
+
+                    // Chiudiamo la finestra di modifica.
+                    chiudiModaleModifica();
+
+                    // Aggiorniamo l'elenco dei pazienti recuperando
+                    // i dati aggiornati direttamente dal database.
+                    await caricaPazienti();
+
+                } catch (error) {
+
+                    // Gestiamo eventuali errori di connessione.
+                    console.error("Errore durante la modifica:", error);
+
+                    alert("Impossibile contattare il server.");
+
+                }
+
+            });
+
+
+        // FUNZIONE DI CHIUSURA DELLA FINESTRA DI MODIFICA
+
+        function chiudiModaleModifica() {
+
+            const modal =
+                document.getElementById("modal-modifica-paziente");
+
+            // Nascondiamo la finestra modale.
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+
+            // Svuotiamo il modulo per evitare che i dati precedenti
+            // rimangano visibili alla successiva apertura.
+            document.getElementById("form-modifica-paziente").reset();
+
+        }
+
+
+        // Colleghiamo i pulsanti Annulla e Chiudi alla funzione di chiusura.
+
+        document.getElementById("btn-chiudi-modifica-paziente")
+            .addEventListener("click", chiudiModaleModifica);
+
+        document.getElementById("btn-annulla-modifica-paziente")
+            .addEventListener("click", chiudiModaleModifica);
+
+        // FUNZIONE 2: Salvare un nuovo paziente nel database
+        document.getElementById("form-paziente").addEventListener("submit", async function (event) {
+            // 1. Blocchiamo il comportamento di base del form (che ricaricherebbe la pagina)
+            event.preventDefault();
+
+            // 2. Raccogliamo i dati scritti dall'utente nelle caselle di testo
+            // (Assicurati che queste chiavi 'cf', 'nome', 'cognome', 'email' 
+            // corrispondano esattamente a quelle che si aspetta il tuo server Python!)
+            const nuovoPaziente = {
+                codice_fiscale: document.getElementById("p_cf").value,
+                nome: document.getElementById("p_nome").value,
+                cognome: document.getElementById("p_cognome").value,
+                email: document.getElementById("p_email").value
+            };
+
+            try {
+                // 3. Spediamo il "pacco" al server usando il metodo POST
+                const response = await fetch(`${API_BASE_URL}/pazienti/`, {
+                    method: "POST", // POST significa "Crea un nuovo record"
+                    headers: {
+                        "Content-Type": "application/json" // Diciamo al server che parliamo in JSON
+                    },
+                    body: JSON.stringify(nuovoPaziente) // Trasformiamo i dati in formato testo JSON
+                });
+
+                if (response.ok) {
+                    // Se il server risponde "Tutto ok (200)"
+                    alert("Paziente registrato con successo!");
+
+                    // Svuotiamo il modulo per un nuovo inserimento
+                    document.getElementById("form-paziente").reset();
+
+                    // MAGIA: Ricarichiamo i menu a tendina in modo che il nuovo paziente appaia subito!
+                    caricaPazienti();
+                } else {
+                    // Se c'è un errore (es. codice fiscale già esistente)
+                    const errorData = await response.json();
+                    alert("Errore durante il salvataggio: " + JSON.stringify(errorData));
+                }
+
+            } catch (error) {
+                console.error("Errore di rete:", error);
+                alert("Impossibile contattare il server.");
+            }
+        });
+        // FUNZIONE 3: Salvare un nuovo referto nel database
+        document.getElementById("form-referto").addEventListener("submit", async function (event) {
+            event.preventDefault(); // Blocca il ricaricamento della pagina
+
+            // Raccogliamo i dati. 
+            // NOTA: Controlla che le chiavi a sinistra (paziente_id, data, tipo, medico, esito) 
+            // siano esattamente uguali a quelle che si aspetta il tuo FastAPI!
+            const nuovoReferto = {
+                paziente_id: parseInt(document.getElementById("ref_paziente_id").value), // parseInt lo trasforma in numero intero
+                data_emissione: document.getElementById("ref_data").value,
+                tipologia: document.getElementById("ref_tipo").value,
+                medico_refertante: document.getElementById("ref_medico").value,
+                esito: document.getElementById("ref_esito").value
+            };
+
+            try {
+                // Modifica "/referti/" se il tuo backend usa un indirizzo diverso (es. "/esami/")
+                const response = await fetch(`${API_BASE_URL}/referti/`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(nuovoReferto)
+                });
+
+                if (response.ok) {
+                    alert("Referto pubblicato con successo!");
+                    document.getElementById("form-referto").reset();
+
+                    // Più avanti qui aggiungeremo il comando per aggiornare la tabella
+                    // caricaReferti(nuovoReferto.paziente_id);
+                } else {
+                    const errorData = await response.json();
+                    alert("Errore durante il salvataggio: " + JSON.stringify(errorData));
+                }
+
+            } catch (error) {
+                console.error("Errore di rete:", error);
+                alert("Impossibile contattare il server.");
+            }
+        });
+        // FUNZIONE 4: Visualizzare i referti nel Cassetto Digitale
+        // "Ascoltiamo" quando l'utente cambia la selezione nel menu a tendina
+        document.getElementById("filtro_paziente_id").addEventListener("change", async function (event) {
+
+            const pazienteId = this.value; // Prende l'ID del paziente appena selezionato
+            const tabellaBody = document.getElementById("tabella-referti");
+
+            // Se l'utente torna sull'opzione "-- Seleziona un paziente --", rimettiamo lo stato vuoto
+            if (pazienteId === "") {
+                tabellaBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-4 py-12 text-center text-slate-400">
+                            <div class="flex flex-col items-center justify-center space-y-2">
+                                <i class="fa-solid fa-file-medical text-4xl text-slate-200"></i>
+                                <p class="text-sm font-medium text-slate-500">Nessun paziente selezionato</p>
+                                <p class="text-xs text-slate-400">Scegli un paziente dal menu in alto per visualizzare la sua cartella clinica.</p>
+                            </div>
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            // Mostriamo una bellissima animazione di caricamento (molto professionale)
+            tabellaBody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="px-4 py-8 text-center text-teal-600 font-medium">
+                        <i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Recupero cartella clinica...
+                    </td>
+                </tr>`;
+
+            try {
+                // ATTENZIONE QUI: Assicurati che questo indirizzo corrisponda al tuo Python!
+                // Es: se in Python hai messo @app.get("/referti/{paziente_id}"), allora questa riga è perfetta.
+                // Se invece hai usato @app.get("/referti/?paziente_id={id}"), modificala di conseguenza.
+                const response = await fetch(`${API_BASE_URL}/pazienti/${pazienteId}/referti/`);
+                const referti = await response.json();
+
+
+                // Svuotiamo la tabella per far spazio ai veri dati
+                tabellaBody.innerHTML = "";
+
+                // Se il server dice che questo paziente non ha ancora fatto esami...
+                if (referti.length === 0) {
+                    tabellaBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="px-4 py-8 text-center text-slate-500">
+                                Nessun referto trovato per questo paziente.
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                // Generiamo una riga per ogni referto (come sempre, controlla che le chiavi 'data', 'tipo' ecc. siano corrette)
+                referti.forEach(referto => {
+                    const rigaHTML = `
+                        <tr class="hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-none">
+                            <td class="px-4 py-3 font-medium text-slate-900">${referto.data_emissione}</td>
+                            <td class="px-4 py-3 text-slate-700">${referto.tipologia}</td>
+                            <td class="px-4 py-3 text-slate-500"><i class="fa-solid fa-user-doctor mr-1"></i> ${referto.medico_refertante}</td>
+                            <td class="px-4 py-3 text-slate-600 text-xs italic">${referto.esito}</td>
+                            <td class="px-4 py-3 text-right">
+                                <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">
+                                    Confermato
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                    tabellaBody.innerHTML += rigaHTML;
+                });
+
+            } catch (error) {
+                console.error("Errore nel caricamento referti:", error);
+                tabellaBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-4 py-8 text-center text-red-500 font-medium">
+                            <i class="fa-solid fa-triangle-exclamation mr-2"></i> Errore durante il caricamento dei dati.
+                        </td>
+                    </tr>`;
+            }
+        });
+    </script>
+</body>
+
+</html>
